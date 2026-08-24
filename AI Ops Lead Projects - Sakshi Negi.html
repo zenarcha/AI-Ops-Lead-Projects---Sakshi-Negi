@@ -1,0 +1,506 @@
+<title>Two Systems</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper: #F4F5F7;
+  --paper-raised: #FFFFFF;
+  --ink: #14181F;
+  --ink-soft: #545B66;
+  --ink-faint: #88909C;
+  --rule: #D8DCE3;
+  --accent: #C7690C;
+  --accent-ink: #FFF8EF;
+  --shadow: 0 1px 2px rgba(20,24,31,0.05), 0 8px 24px rgba(20,24,31,0.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper: #0E1116;
+    --paper-raised: #171B22;
+    --ink: #E9EBEF;
+    --ink-soft: #9AA2AF;
+    --ink-faint: #6B7280;
+    --rule: #272C35;
+    --accent: #F0A94E;
+    --accent-ink: #23180A;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+}
+:root[data-theme="dark"]{
+  --paper: #0E1116;
+  --paper-raised: #171B22;
+  --ink: #E9EBEF;
+  --ink-soft: #9AA2AF;
+  --ink-faint: #6B7280;
+  --rule: #272C35;
+  --accent: #F0A94E;
+  --accent-ink: #23180A;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+}
+
+*{ box-sizing: border-box; }
+body{
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page{
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+}
+
+/* Nav */
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav .brand{
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav .links{
+  display: flex;
+  gap: 0.4rem;
+}
+.nav .links a{
+  position: relative;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.nav .links a:hover{
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+.nav .links a:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.nav .links a.active{
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.system{ scroll-margin-top: 4.5rem; }
+
+@media (max-width: 560px){
+  .nav{ padding: 0.8rem 1.1rem; }
+  .nav .brand{ font-size: 0.95rem; }
+  .nav .links a{ padding: 0.4rem 0.65rem; font-size: 0.7rem; }
+}
+
+/* Masthead */
+.masthead{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.masthead .eyebrow{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.masthead .who{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+  text-align: right;
+}
+
+.intro{
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 62ch;
+  margin: 0 0 4.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+  text-wrap: balance;
+}
+
+/* System record */
+.system{
+  margin-bottom: 5.5rem;
+}
+.system:last-of-type{ margin-bottom: 3.5rem; }
+
+.system-head{
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+.system-tag{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.system h1{
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  font-size: 2.05rem;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+.system .subtitle{
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  margin: 0.5rem 0 2.25rem;
+}
+
+.block{
+  margin-bottom: 1.9rem;
+}
+.block h2{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.block p{
+  font-size: 1.02rem;
+  line-height: 1.7;
+  max-width: 65ch;
+  margin: 0 0 0.9rem;
+  color: var(--ink);
+}
+.block p:last-child{ margin-bottom: 0; }
+.block p strong{ font-weight: 600; }
+
+/* Stat ledger */
+.ledger{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 0 0 2.25rem;
+}
+.ledger-cell{
+  background: var(--paper-raised);
+  padding: 1rem 1.1rem;
+}
+.ledger-cell .num{
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  display: block;
+  line-height: 1.2;
+}
+.ledger-cell .label{
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+  display: block;
+  line-height: 1.4;
+}
+
+/* Field note / failure callout */
+.field-note{
+  border-left: 2px solid var(--accent);
+  padding: 0.15rem 0 0.15rem 1.15rem;
+  margin: 0 0 1.9rem;
+}
+.field-note .kicker{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.field-note p{
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* Stack chips */
+.stack{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.chip{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.28rem 0.6rem;
+}
+
+.repo-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink-soft);
+  padding-bottom: 1px;
+  margin-top: 0.5rem;
+}
+.repo-link:hover{ color: var(--accent); border-color: var(--accent); }
+.repo-link .arrow{ transition: transform 0.15s ease; }
+.repo-link:hover .arrow{ transform: translateX(2px); }
+
+.no-repo{
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 0.5rem;
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.divider{
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 0 0 5.5rem;
+}
+
+/* Sign-off */
+.signoff{
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+.signoff p{
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 60ch;
+  margin: 0 0 1.25rem;
+}
+.signoff .name{
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+}
+.signoff .email{
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 560px){
+  .page{ padding: 3rem 1.25rem 4rem; }
+  .system h1{ font-size: 1.6rem; }
+  .intro{ font-size: 1.12rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .repo-link .arrow{ transition: none; }
+}
+</style>
+
+<nav class="nav" aria-label="Case studies">
+  <a class="brand" href="#top">Sakshi Negi</a>
+  <div class="links">
+    <a href="#job-scout" data-nav>01 · Job-Scout</a>
+    <a href="#subscription-monitor" data-nav>02 · Subscription Monitor</a>
+  </div>
+</nav>
+
+<div class="page" id="top">
+
+  <p class="intro">Two examples that best represent the kind of AI/automation systems I've been building — sharing the problem, the architecture, and what actually broke along the way.</p>
+
+  <!-- SYSTEM 01 -->
+  <div class="system" id="job-scout">
+    <div class="system-head">
+      <span class="system-tag">SYSTEM 01</span>
+      <h1>AI Job Application OS</h1>
+    </div>
+    <p class="subtitle">Job-Scout — Discover → Enrich → Recommend → Notify</p>
+
+    <div class="block">
+      <h2>Problem</h2>
+      <p>While job hunting, the problem wasn't finding jobs — it was everything after. Evaluating the match, finding referral targets through company/alumni overlap, writing tailored outreach for each person, tracking who'd been contacted, remembering follow-up dates, and keeping application progress straight. Notifications were fragmented across LinkedIn and email, so relevant opportunities could easily get lost or follow-ups missed. The goal was a system that managed this workflow end-to-end, not another passive tracker.</p>
+    </div>
+
+    <div class="block">
+      <h2>Product &amp; ownership</h2>
+      <p>Evolved a simple job tracker into a Discover → Enrich → Recommend → Notify Job Application OS, owning the problem definition, product scope, workflow, architecture, and implementation end-to-end.</p>
+    </div>
+
+    <div class="block">
+      <h2>Data &amp; architecture</h2>
+      <p>Each scraped job posting is treated as immutable source of truth; AI-generated interpretations — classification, skills, salary, background match — live in a separate, versioned layer. A bad AI output can't corrupt the underlying job data, and enrichment can be re-run and compared whenever prompts or models change.</p>
+    </div>
+
+    <div class="block">
+      <h2>AI product decisions</h2>
+      <p>AI handles the understanding work — classifying roles, extracting skills, parsing salary, assessing background match. The final recommendation decision stays deterministic and rule-based, so it's possible to see and tune exactly why a role was surfaced rather than trusting a black-box model.</p>
+    </div>
+
+    <div class="block">
+      <h2>AI guardrails</h2>
+      <p>Designed around failure modes rather than assuming the model is always correct: irrelevant jobs are filtered before reaching the model, background-match tags use a closed vocabulary, confidence is surfaced for classifications, and novel AI-suggested tags are quarantined instead of silently changing recommendation criteria.</p>
+    </div>
+
+    <div class="field-note">
+      <span class="kicker">What broke</span>
+      <p>Running the system on real job data exposed multiple failures: one scraper reported success while returning zero relevant results; another silently capped results at 10 when 89 relevant matches existed. Validation was added to catch these failures instead of trusting successful API responses.</p>
+    </div>
+
+    <div class="block">
+      <h2>Outcome</h2>
+      <p>The system operates as a manually-run, AI-driven decision pipeline: each run pushes jobs through up to six enrichment stages (classification, skills, salary, geo, remote-fit, recommendation), currently spanning 78 discovered jobs, 70 enrichment operations, and 59 AI calls with a 98% run-success rate. Operating it surfaced five distinct silent-failure incidents — including a provider outage that looked like success, a quota exhaustion that silently mis-ranked 33 of 48 jobs as &ldquo;no match,&rdquo; and a missing API parameter that made a real 89-job result set look like a hard 10-job ceiling. Each was root-caused and fixed at the data-model level rather than patched at the symptom. I also built and am actively populating a golden-dataset evaluation suite &mdash; 23 real test cases, 56 graded field-level assertions to date &mdash; to keep measuring classifier quality as the prompts change, rather than trusting that a passing run means a correct one.</p>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-cell"><span class="num">78</span><span class="label">discovered jobs processed</span></div>
+      <div class="ledger-cell"><span class="num">5</span><span class="label">silent failure incidents root-caused</span></div>
+      <div class="ledger-cell"><span class="num">56</span><span class="label">graded assertions across 23 evaluation cases</span></div>
+    </div>
+
+    <div class="block" style="margin-bottom: 0;">
+      <h2>Stack</h2>
+      <div class="stack">
+        <span class="chip">Next.js</span>
+        <span class="chip">Vercel</span>
+        <span class="chip">Supabase / Postgres</span>
+        <span class="chip">Apify</span>
+        <span class="chip">Gemini / Cerebras / Grok</span>
+        <span class="chip">Telegram Bot API</span>
+        <span class="chip">Claude Code / Cowork</span>
+      </div>
+      <a class="repo-link" href="https://github.com/zenarcha/job-scout" target="_blank" rel="noopener">github.com/zenarcha/job-scout <span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- SYSTEM 02 -->
+  <div class="system" id="subscription-monitor">
+    <div class="system-head">
+      <span class="system-tag">SYSTEM 02</span>
+      <h1>Subscription Renewal Monitor</h1>
+    </div>
+    <p class="subtitle">A daily reconciliation workflow for recurring payments</p>
+
+    <div class="block">
+      <h2>Objective</h2>
+      <p>I was being charged through auto-debits and mandates I'd forgotten about, with no reliable view of what I was paying overall, which card or account each payment was tied to, which mandates were still active, or where to cancel them. Investigating a charge meant searching Gmail and payment records — slow enough that I'd postpone it and forget again. The goal was to turn this recurring, easily-forgotten manual work into a system that kept this visibility continuously, on its own.</p>
+    </div>
+
+    <div class="block">
+      <h2>What I built</h2>
+      <p>A daily workflow that monitors Gmail for subscription purchases, renewals, price changes, cancellations/lapses, and mandate/SI activity. It extracts the relevant information into a structured state store — a subscription master, an append-only event log, and a monthly spend rollup — and creates Google Calendar reminders for upcoming renewals, validating state after every run.</p>
+      <p>Built to run repeatedly, not as a one-time script: the original email stays the source of truth, historical events are never overwritten, duplicate reminders are prevented, and anything that can't be confirmed is flagged rather than guessed.</p>
+    </div>
+
+    <div class="field-note">
+      <span class="kicker">What broke</span>
+      <p>Wispr Flow stayed marked active for ~5 weeks after it had actually lapsed, because its cancellation email fell outside the daily 48-hour scan window. This traced to a structural limitation in the incremental workflow — the fix was to add recurring reconciliation rather than relying only on new events.</p>
+    </div>
+
+    <div class="block">
+      <h2>Outcome</h2>
+      <p>Reconciled 8 months of recurring-payment history across 10 subscriptions, surfacing ₹2,657.52/month (₹31,890/year) of currently identified active recurring spend — including ₹5,492/year that had never been in my original tracker. The system now maintains subscription state automatically while routing uncertainty for review: every tracked change can be traced back to its source email through the append-only event log.</p>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-cell"><span class="num">₹2,657.52</span><span class="label">active recurring spend / month identified</span></div>
+      <div class="ledger-cell"><span class="num">5 / 10</span><span class="label">subscriptions fully resolved without manual input</span></div>
+      <div class="ledger-cell"><span class="num">9</span><span class="label">fields flagged rather than guessed</span></div>
+    </div>
+
+    <div class="block" style="margin-bottom: 0;">
+      <h2>Stack</h2>
+      <div class="stack">
+        <span class="chip">Claude / Cowork agentic workflow</span>
+        <span class="chip">Gmail MCP</span>
+        <span class="chip">Google Calendar MCP</span>
+        <span class="chip">Python / openpyxl</span>
+      </div>
+      <p class="no-repo">No public repo for this one — it's a scheduled agentic workflow (prompt-defined orchestration + MCP connectors) rather than a hosted codebase. Happy to walk through the workflow config and live output on a call, or export it into a repo before we talk.</p>
+    </div>
+  </div>
+
+  <div class="signoff">
+    <p>Best,<br><span class="name">Sakshi</span></p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+
+  var setActive = function(id){
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  };
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) setActive(entry.target.id);
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(function(section){ if (section) observer.observe(section); });
+})();
+</script>
